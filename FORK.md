@@ -26,6 +26,7 @@ Built the way upstream builds a Chromium version: an import commit and the patch
    - connect-udp: HTTP Datagrams on bidirectional streams over QUIC and a datagram stream in the C API, with the
      capsule handling it needs (raycontrol `docs/spec/naive-udp-v1.md`);
    - exact server certificates in the native API (raycontrol `docs/spec/cert-pin-v1.md`);
+   - Cronet experimental boolean `"no_post_quantum"` wired to `SSLConfigServiceTrustAnchorIDs` (matching the naive binary's `--no-post-quantum` for middleboxes that drop oversized PQ ClientHellos), and `shared_library("cronet")` enabled on macOS (`libcronet.dylib`) for purego desktop builds;
    - no Android JNI audit logging, no LanguageTag in prefs.
 
 The tests of the C API changes are cronet-go's (its `test/` module runs against the libraries built from here).
