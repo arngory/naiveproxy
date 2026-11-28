@@ -145,6 +145,10 @@ struct URLRequestContextConfig {
   // Enable public key pinning bypass for local trust anchors.
   const bool bypass_public_key_pinning_for_local_trust_anchors;
 
+  // Disable post-quantum TLS key agreement (e.g., X25519MLKEM768) when set via
+  // the experimental "no_post_quantum" boolean option.
+  bool ssl_no_post_quantum = false;
+
   // App-provided list of servers that support QUIC.
   std::vector<std::unique_ptr<QuicHint>> quic_hints;
 

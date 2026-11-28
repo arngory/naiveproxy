@@ -244,6 +244,10 @@ const char kDisableIPv6OnWifi[] = "disable_ipv6_on_wifi";
 
 const char kSSLKeyLogFile[] = "ssl_key_log_file";
 
+// Disable post-quantum TLS key agreement groups (e.g., X25519MLKEM768) on
+// networks whose middleboxes drop oversized ClientHellos.
+const char kSSLNoPostQuantum[] = "no_post_quantum";
+
 const char kAllowPortMigration[] = "allow_port_migration";
 
 const char kDisableTlsZeroRtt[] = "disable_tls_zero_rtt";
@@ -862,6 +866,14 @@ void URLRequestContextConfig::SetContextBuilderExperimentalOptions(
               std::make_unique<net::SSLKeyLoggerImpl>(ssl_key_log_file));
         }
       }
+    } else if (iter->first == kSSLNoPostQuantum) {
+      if (!iter->second.is_bool()) {
+        LOG(ERROR) << "\"" << iter->first << "\" config params \""
+                   << iter->second << "\" is not a bool";
+        effective_experimental_options.Remove(iter->first);
+        continue;
+      }
+      ssl_no_post_quantum = iter->second.GetBool();
     } else if (iter->first == kNetworkQualityEstimatorFieldTrialName) {
       if (!iter->second.is_dict()) {
         LOG(ERROR) << "\"" << iter->first << "\" config params \""
@@ -1150,7 +1162,7 @@ void URLRequestContextConfig::ConfigureURLRequestContextBuilder(
 #endif
   context_builder->set_ssl_config_service(
       std::make_unique<net::SSLConfigServiceTrustAnchorIDs>(
-          /*no_post_quantum=*/false, std::move(ech_mode_getter)));
+          ssl_no_post_quantum, std::move(ech_mode_getter)));
 
   // Network-bound contexts must use Chromium's network-binding socket factory.
   // cronet-go does not expose network handles, so custom dialers are installed
