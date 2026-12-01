@@ -38,8 +38,14 @@ The tests of the C API changes are cronet-go's (its `test/` module runs against 
 
 | Where | Pin |
 |---|---|
-| cronet-go source branch and `go-158` (`niko/go-158-pins`) | submodule `naiveproxy` at `89a5411` |
-| cronet-go `niko/quic-local-roots` | submodule at `46938b7` |
+| cronet-go `niko-main` (the source) | submodule `naiveproxy` at `096babc`; arngory/cronet-go#8 moves it to `dabac17` |
+| cronet-go `go-158`, `niko/go-158-20261118` (Niko 1.59.0 on), `niko/go-158-pins` | `89a5411` |
+| cronet-go `go-158-20261114-3` to `-5`, `niko/quic-local-roots` | `46938b7` |
+| cronet-go `go-158-20261114-2` | `1d6fa42` |
+| cronet-go `go-158-20261114` | `aea0d1d` |
+
+cronet-go's FORK.md says which Niko release took which of its commits. `niko/go-154-pins` builds SagerNet's
+naiveproxy, not this fork.
 
 Every pinned commit is in `niko`, which is never rewritten or deleted (no rebase, no force-push): cronet-go's pins
 are commits of it, and Niko's releases name the commit their libcronet was built from as the source of its Chromium
