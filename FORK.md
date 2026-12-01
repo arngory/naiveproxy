@@ -15,6 +15,9 @@ Built the way upstream builds a Chromium version: an import commit and the patch
    Android, the builtin certificate verifier, forced tunnels, HTTP/2 and HTTP/3 CONNECT Fast Open, the preamble, the
    platform fixes (ARM, MIPS, loong64, OpenWrt, musl), the naive binary and its tools, tests and CI.
 3. SagerNet's Cronet native C API and `grpc_support`, and their integration for cronet-go, moved onto 158 as well.
+   Their later commits on `cronet-go-dev-v154` come by `git cherry-pick -x`, which names the source commit: the
+   custom socket factory dialing off the network thread (`d10b212`, `467414d`). klzgrad's eMudhra blocklist
+   (`728f5e7` there, `23953c9` in `master`) needs no commit: the 158 import already has it.
 4. What 158 needed: `CHROMIUM_VERSION`, Rust removed from `net`, no dbus in Cronet builds, `use_nss_certs=false`
    working again, PartitionAlloc for the naive binary.
 5. Ours for Niko, each its own commit:
